@@ -1,6 +1,7 @@
 # Toolchain image: Rust + wasm target + Python, so nothing needs installing on
 # the host. Used by dev/run.sh.
-FROM rust:1-trixie
+# Same version as rust-toolchain.toml.
+FROM rust:1.100.1-trixie
 RUN rustup component add rustfmt clippy && rustup target add wasm32-unknown-unknown
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv python3-dev \
     && rm -rf /var/lib/apt/lists/*
