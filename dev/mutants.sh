@@ -6,6 +6,9 @@ set -uo pipefail
 copy=$(mktemp -d)
 cp -r Cargo.toml Cargo.lock crates "$copy"
 cd "$copy"
+# Never share a target directory with the real tree: cargo gives both copies
+# the same fingerprint, and would hand a mutant's build to the next real test.
+export CARGO_TARGET_DIR="$copy/target"
 file=crates/core/src/broker.rs
 cp $file /tmp/broker.rs
 missed=0
