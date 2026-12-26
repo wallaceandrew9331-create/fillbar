@@ -115,3 +115,13 @@ def test_the_original_mistake_reports_a_profit_that_is_not_there():
     }
     assert mean[bug] > 1_000
     assert mean[fix] < -1_000
+
+
+def test_same_numbers_on_every_platform():
+    """Exact equality. web/src/engine.test.ts checks these against WebAssembly."""
+    bars, _ = fb.synthetic(1, 750, splits=[(375, 10)])
+    honest, naive = fb.Rules.honest(), fb.Rules.naive()
+    assert fb.run_example("pullback", bars, rules=honest).net_pnl == -6244.565377854029
+    assert fb.run_example("pullback", bars, rules=naive).net_pnl == 3300.000000000029
+    assert fb.run_example("breakout", bars, rules=honest).net_pnl == -2058.6379469130916
+    assert fb.run_example("breakout", bars, rules=naive).net_pnl == 27.255214081451413
