@@ -1,0 +1,22 @@
+{
+  "name": "fillbar-demo",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --port 5210 --strictPort",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview --port 5211",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How backtests lie</title>
+    <meta
+      name="description"
+      content="Flip five backtest rules and watch a strategy with no edge become profitable."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1v14M4 5h8v6H4z' stroke='%23257de0' stroke-width='2' fill='none'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>How backtests lie</h1>
+        <p>
+          These prices are random, so no strategy has an edge on them. One market can still make money
+          by luck. An average over 100 markets cannot: any profit there was created by the backtest.
+          Turn off a rule to see how much.
+        </p>
+      </header>
+
+      <section class="controls" aria-label="Market and strategy">
+        <label>
+          Strategy
+          <select id="strategy">
+            <option value="Pullback">Pullback: buy the dip</option>
+            <option value="Breakout">Breakout: buy highs, short lows</option>
+          </select>
+        </label>
+        <button id="next-market" type="button">New market</button>
+        <span id="market" class="muted"></span>
+      </section>
+
+      <div class="layout">
+        <section class="card rules" aria-labelledby="rules-title">
+          <h2 id="rules-title">Rules</h2>
+          <div class="presets" role="group" aria-label="Presets">
+            <button type="button" data-preset="honest">Honest</button>
+            <button type="button" data-preset="bug">My original bug</button>
+            <button type="button" data-preset="naive">Naive</button>
+          </div>
+          <div id="switches"></div>
+        </section>
+
+        <div class="results">
+          <section class="card headline" aria-live="polite">
+            <p id="sample-label" class="muted">Average result</p>
+            <p id="hero" class="hero">…</p>
+            <p id="sample-truth"></p>
+          </section>
+
+          <section class="card" aria-labelledby="chart-title">
+            <h2 id="chart-title">Account value on this market</h2>
+            <div class="legend">
+              <span><i class="key backtest"></i>This backtest</span>
+              <span><i class="key truth"></i>Truth, filled tick by tick</span>
+            </div>
+            <div id="chart" class="chart"></div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">This market</th>
+                  <th scope="col">Backtest</th>
+                  <th scope="col">Truth</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+
+      <section class="card" id="misread" aria-labelledby="misread-title">
+        <h2 id="misread-title">The bug, in one bar</h2>
+        <p id="misread-text"></p>
+        <div id="misread-chart" class="chart"></div>
+      </section>
+
+      <footer class="muted">
+        <p>
+          The truth line gives the same strategy the same bars, but fills its orders on the 390
+          ticks inside each bar and charges 5 bps slippage. It does not move when you flip a rule.
+          The engine is Rust compiled to WebAssembly and runs in this page.
+        </p>
+        <p>
+          An engineering project, not investment advice. All prices are synthetic.
+          <a href="https://github.com/wallaceandrew9331-create/fillbar">Source and write-up</a>
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

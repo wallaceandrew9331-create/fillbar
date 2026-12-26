@@ -1,0 +1,393 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f9f9f9, #0b0b0b);
+  --surface: light-dark(#ffffff, #191919);
+  --ink: light-dark(#191919, #efefef);
+  --muted: light-dark(#666666, #9c9c9c);
+  --grid: light-dark(#e7e7e7, #303030);
+  --axis: light-dark(#c2c2c2, #474747);
+  --backtest: light-dark(#257de0, #338ced);
+  --truth: light-dark(#f47230, #e76624);
+  --button: light-dark(#2370cd, #2370cd);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  display: grid;
+  gap: 20px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+header p {
+  max-width: 62ch;
+  margin-top: 10px;
+}
+
+a {
+  color: inherit;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.controls span {
+  padding-bottom: 9px;
+  font-size: 0.875rem;
+}
+
+select,
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--muted);
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--button);
+  background: var(--button);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--backtest);
+  outline-offset: 2px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.results {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presets button {
+  padding: 0 12px;
+  font-size: 0.875rem;
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--grid);
+  cursor: pointer;
+}
+
+.switch:last-child {
+  padding-bottom: 0;
+}
+
+.switch small {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.switch input {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  appearance: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: var(--muted);
+  cursor: pointer;
+}
+
+.switch input::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: var(--button);
+}
+
+.switch input:checked::before {
+  transform: translateX(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch input::before {
+    transition: none;
+  }
+}
+
+.headline {
+  gap: 4px;
+}
+
+.hero {
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.key {
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.key.backtest {
+  background: var(--backtest);
+}
+
+.key.truth {
+  background: var(--truth);
+}
+
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid {
+  stroke: var(--grid);
+}
+
+.reference {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line.backtest {
+  stroke: var(--backtest);
+}
+
+.line.truth {
+  stroke: var(--truth);
+}
+
+.dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.dot.backtest {
+  fill: var(--backtest);
+}
+
+.dot.truth {
+  fill: var(--truth);
+}
+
+.crosshair {
+  stroke: var(--axis);
+}
+
+.candle {
+  stroke: var(--muted);
+  fill: var(--muted);
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--axis);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  padding: 8px 0;
+  border-top: 1px solid var(--grid);
+  text-align: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+footer {
+  display: grid;
+  gap: 8px;
+  max-width: 75ch;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  /* Keep keyboard focus out from under the pinned number. */
+  html {
+    scroll-padding-top: 190px;
+  }
+
+  main {
+    padding: 24px 16px 40px;
+  }
+
+  /* One column, with the headline number pinned while the rules scroll by:
+     flipping a switch is pointless if its effect is off screen. */
+  .layout,
+  .results {
+    display: contents;
+  }
+
+  .rules {
+    order: 1;
+  }
+
+  .results .card:not(.headline) {
+    order: 2;
+  }
+
+  #misread {
+    order: 3;
+  }
+
+  footer {
+    order: 4;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .headline {
+    position: sticky;
+    top: 8px;
+    z-index: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--axis);
+    font-size: 0.875rem;
+  }
+
+  .hero {
+    font-size: 2.5rem;
+  }
+}
