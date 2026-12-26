@@ -6,7 +6,9 @@ A bar-based backtest engine in Rust with a Python API, built to show how backtes
 
 This is an engineering project, not investment advice. It contains no profitable strategy and claims none. All price data is synthetic and generated from a seed.
 
-![The demo page: a strategy with no edge shows an average profit of $6,905](docs/demo.jpg)
+**[▶ Try the live demo](https://wallaceandrew9331-create.github.io/fillbar/)**: flip the rules and watch the profit change.
+
+[![The demo page: a strategy with no edge shows an average profit of $6,905](docs/demo.jpg)](https://wallaceandrew9331-create.github.io/fillbar/)
 
 ## The bug
 
